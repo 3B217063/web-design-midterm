@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}系統公告 - 會員系統{% endblock %}
+
+{% block content %}
+<article>
+    <h2>📣 系統公告</h2>
+    <p>【系統公告】</p>
+    <ol>
+        <li>歡迎使用進階會員系統！</li>
+        <li>使用者資料儲存於 JSON 檔案。</li>
+        <li>請妥善保管帳號密碼，謹慎管理操作。</li>
+    </ol>
+
+    <div class="action-group">
+        <a href="{{ url_for('profile') }}" role="button" class="secondary">個人資料</a>
+        {% if session.get('is_admin') %}
+            <a href="{{ url_for('users_list_route') }}" role="button">會員管理</a>
+        {% endif %}
+        <a href="{{ url_for('logout') }}" role="button" class="outline">登出</a>
+    </div>
+</article>
+{% endblock %}
